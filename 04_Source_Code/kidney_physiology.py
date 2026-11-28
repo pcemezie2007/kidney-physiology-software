@@ -295,4 +295,104 @@ systems may be affected.
 """
 },
         
-     
+        "2": {
+            "title": "Glomerular Filtration",
+            "content": """
+INTRODUCTION
+
+Glomerular filtration is the first stage of urine formation.
+It is the process by which water and small dissolved
+substances move from the blood in the glomerular
+capillaries into Bowman's space.
+
+1. THE RENAL CORPUSCLE
+
+Glomerular filtration occurs in the renal corpuscle,
+which consists of:
+
+- The glomerulus: a network of specialised capillaries.
+- Bowman's capsule: a cup-shaped structure surrounding
+  the glomerulus.
+
+Blood enters the glomerulus through the afferent arteriole
+and leaves through the efferent arteriole.
+
+2. THE GLOMERULAR FILTRATION BARRIER
+
+The filtration barrier has three main components:
+
+1. Fenestrated glomerular capillary endothelium.
+2. Glomerular basement membrane.
+3. Podocyte slit diaphragms.
+
+Together, these structures allow water and small
+molecules to pass while normally restricting blood
+cells and most plasma proteins.
+
+3. WHAT IS FILTERED?
+
+Substances that normally pass into Bowman's space include:
+
+- Water.
+- Glucose.
+- Amino acids.
+- Sodium and other electrolytes.
+- Urea.
+- Creatinine.
+
+Blood cells and most large plasma proteins are normally
+retained within the circulation.
+
+4. GLOMERULAR FILTRATION RATE (GFR)
+
+GFR is the volume of fluid filtered by all the glomeruli
+per unit time.
+
+In a typical healthy young adult, GFR is approximately
+125 mL/min, although it varies with age, body size and
+other physiological factors.
+
+GFR is an important measure of kidney function.
+
+5. FACTORS AFFECTING GFR
+
+GFR is influenced by:
+
+- Glomerular capillary hydrostatic pressure.
+- Bowman's space hydrostatic pressure.
+- Plasma colloid osmotic pressure.
+- The filtration coefficient.
+
+Changes in these factors can increase or decrease GFR.
+
+6. REGULATION OF GFR
+
+The kidneys regulate GFR through mechanisms including:
+
+- Myogenic response: changes in afferent arteriolar
+  resistance in response to blood pressure changes.
+- Tubuloglomerular feedback: communication between the
+  macula densa and the afferent arteriole.
+- Hormonal and nervous system influences.
+
+7. CLINICAL IMPORTANCE
+
+A reduced GFR may indicate impaired kidney function.
+
+Conditions such as dehydration, shock, urinary
+obstruction and kidney disease can affect GFR.
+
+GFR is commonly estimated using blood creatinine
+and other patient characteristics.
+
+SUMMARY
+
+Glomerular filtration is the first stage of urine
+formation. It takes place in the renal corpuscle.
+The filtration barrier selectively allows water and
+small substances into Bowman's space while normally
+retaining blood cells and most plasma proteins.
+GFR describes the rate at which this filtration occurs.
+"""
+},
+       
