@@ -6,6 +6,7 @@ import json
 import os
 import tkinter as tk
 from tkinter import messagebox
+from PIL import Image, ImageTk
 
 QUESTIONS = [
     {
@@ -146,3 +147,152 @@ Reduced kidney function can lead to the accumulation
 of waste products, including urea and creatinine,
 in the blood.
 
+2. REGULATION OF WATER BALANCE
+
+The kidneys regulate the amount of water retained
+or excreted by the body.
+
+When the body has excess water, the kidneys can
+produce a larger volume of dilute urine.
+
+When water is limited, the kidneys conserve water
+by producing a smaller volume of concentrated urine.
+
+Antidiuretic hormone (ADH), also called vasopressin,
+plays an important role in regulating water
+reabsorption in the collecting ducts.
+
+Clinical relevance:
+Impaired water regulation may contribute to
+dehydration, fluid overload and abnormalities
+in plasma sodium concentration.
+
+3. REGULATION OF ELECTROLYTE BALANCE
+
+The kidneys maintain appropriate concentrations
+of important electrolytes in the body.
+
+These include:
+- Sodium (Na+).
+- Potassium (K+).
+- Calcium (Ca2+).
+- Phosphate.
+- Chloride (Cl-).
+- Magnesium (Mg2+).
+
+The kidneys regulate the reabsorption and secretion
+of these electrolytes according to the body's needs.
+
+Clinical relevance:
+Impaired renal regulation can cause abnormalities
+such as hyperkalaemia, hypokalaemia and disturbances
+of calcium and phosphate balance.
+
+4. MAINTENANCE OF ACID-BASE BALANCE
+
+The kidneys help maintain normal blood pH by:
+
+- Reabsorbing filtered bicarbonate.
+- Secreting hydrogen ions.
+- Generating new bicarbonate.
+- Excreting acid as ammonium and titratable acids.
+
+These processes work together with the lungs
+to maintain acid-base homeostasis.
+
+Clinical relevance:
+Reduced kidney function may result in metabolic
+acidosis because of impaired acid excretion and
+reduced bicarbonate regeneration.
+
+5. REGULATION OF BLOOD PRESSURE
+
+The kidneys regulate blood pressure through
+several mechanisms, including:
+
+- Regulation of sodium and water balance.
+- Control of extracellular fluid volume.
+- Release of renin from juxtaglomerular cells.
+
+Renin initiates the renin-angiotensin-aldosterone
+system (RAAS).
+
+This system influences blood vessel constriction,
+sodium retention and water retention, thereby
+contributing to blood pressure regulation.
+
+Clinical relevance:
+Abnormal renal sodium handling and inappropriate
+activation of the RAAS can contribute to hypertension.
+
+6. PRODUCTION OF ERYTHROPOIETIN
+
+Erythropoietin (EPO) is a hormone produced mainly
+by specialised interstitial fibroblast-like cells
+in the kidneys.
+
+It stimulates the bone marrow to produce red blood
+cells, particularly in response to reduced oxygen
+availability.
+
+Clinical relevance:
+Chronic kidney disease may reduce erythropoietin
+production, contributing to anaemia.
+
+7. ACTIVATION OF VITAMIN D
+
+The kidneys convert 25-hydroxyvitamin D into its
+biologically active form, 1,25-dihydroxyvitamin D,
+also called calcitriol.
+
+This conversion is carried out by the enzyme
+1-alpha-hydroxylase, mainly in the proximal tubule.
+
+Calcitriol helps regulate intestinal calcium and
+phosphate absorption and supports normal bone
+mineralisation.
+
+Clinical relevance:
+Reduced kidney function can impair calcitriol
+production, contributing to disturbances of
+calcium, phosphate and bone metabolism.
+
+8. GLUCONEOGENESIS
+
+The kidneys contribute to glucose production
+through gluconeogenesis, particularly during
+prolonged fasting.
+
+This process involves the formation of glucose
+from non-carbohydrate substances such as lactate
+and certain amino acids.
+
+The liver is also a major organ responsible
+for gluconeogenesis.
+
+9. METABOLISM AND CLEARANCE OF SUBSTANCES
+
+The kidneys participate in the metabolism,
+degradation and clearance of several hormones
+and biologically active substances.
+
+They also contribute to the elimination of
+many medications and their metabolites.
+
+SUMMARY
+
+The kidneys are essential for maintaining
+homeostasis.
+
+Their major functions include waste excretion,
+regulation of water and electrolytes, acid-base
+balance, blood pressure regulation, erythropoietin
+production, vitamin D activation and metabolic
+functions.
+
+When kidney function is impaired, several body
+systems may be affected.
+"""
+},
+        
+     
