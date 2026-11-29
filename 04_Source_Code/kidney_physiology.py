@@ -7,6 +7,8 @@ import os
 import tkinter as tk
 from tkinter import messagebox
 from PIL import Image, ImageTk
+import pyttsx3
+import threading
 
 QUESTIONS = [
     {
@@ -607,5 +609,76 @@ def search_topics():
 
     if not found:
         print("\nNo matching topic found. Please try another search.")
+
+
+def take_quiz():
+
+    score = 0
+
+    if len(QUESTIONS) < 10:
+        print("\nError: The quiz requires at least 10 questions.")
+        return
+
+    print("\n========== KIDNEY PHYSIOLOGY QUIZ ==========")
+
+    for question in QUESTIONS[:10]:
+
+        print("\n" + question["question"])
+
+        for option, answer in question["options"].items():
+            print(option + ". " + answer)
+
+        user_answer = input("\nEnter your answer (A-D): ").strip().upper()
+
+        while user_answer not in ["A", "B", "C", "D"]:
+            print("Invalid answer. Please enter A, B, C or D.")
+            user_answer = input("Enter your answer (A-D): ").strip().upper()
+
+        if user_answer == question["answer"]:
+            print("Correct!")
+            score += 1
+        else:
+            print("Incorrect.")
+            print("Correct answer:", question["answer"])
+
+    print("\n========== QUIZ RESULT ==========")
+    print("Your score:", score, "out of 10")
+
+    result = {
+        "score": score,
+        "total_questions": 10
+    }
+
+    result_file = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "latest_result.json"
+    )
+
+    with open(result_file, "w") as file:
+        json.dump(result, file, indent=4)
+
+    print("Your quiz result has been saved.") 
+
+def view_latest_result():
+
+    try:
+
+        result_file = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "latest_result.json"
+        )
+
+        with open(result_file, "r") as file:
+            result = json.load(file)
+
+        print("\n========== LATEST QUIZ RESULT ==========")
+        print("Your score:", result["score"], "out of", result["total_questions"])
+        print("========================================")
+
+    except FileNotFoundError:
+        print("\nNo quiz result has been saved yet.")
+
+    except (json.JSONDecodeError, KeyError):
+        print("\nThe saved quiz result is invalid or corrupted.")
 
 
