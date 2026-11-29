@@ -396,3 +396,155 @@ GFR describes the rate at which this filtration occurs.
 """
 },
         
+        "3": {
+            "title": "Tubular Reabsorption and Secretion",
+            "content": """
+INTRODUCTION
+
+After glomerular filtration, the filtered fluid enters
+the renal tubules. The tubules modify this fluid through
+reabsorption and secretion to produce the final urine.
+
+1. TUBULAR REABSORPTION
+
+Tubular reabsorption is the movement of substances from
+the tubular fluid back into the blood.
+
+It allows the kidneys to return useful substances to
+the circulation and prevent their excessive loss in urine.
+
+Examples of reabsorbed substances include:
+
+- Glucose.
+- Amino acids.
+- Sodium.
+- Bicarbonate.
+- Water.
+- Phosphate.
+
+2. TUBULAR SECRETION
+
+Tubular secretion is the movement of substances from
+the blood into the tubular fluid.
+
+It helps the kidneys remove unwanted substances and
+regulate electrolyte and acid-base balance.
+
+Examples include:
+
+- Hydrogen ions.
+- Potassium ions.
+- Ammonium.
+- Certain drugs and organic acids.
+
+3. MAJOR SITES OF REABSORPTION
+
+PROXIMAL CONVOLUTED TUBULE
+
+The proximal tubule reabsorbs approximately:
+
+- 65–70% of filtered sodium and water.
+- Most filtered bicarbonate.
+- Nearly all filtered glucose and amino acids
+  under normal conditions.
+- A large proportion of filtered phosphate.
+
+LOOP OF HENLE
+
+The loop of Henle contributes to the concentration
+and dilution of tubular fluid.
+
+- Descending limb: highly permeable to water.
+- Thick ascending limb: reabsorbs sodium, potassium
+  and chloride, but is relatively impermeable to water.
+
+DISTAL CONVOLUTED TUBULE
+
+The distal tubule contributes to the regulation
+of sodium, chloride and calcium reabsorption.
+
+COLLECTING DUCT
+
+The collecting duct fine-tunes the final urine.
+
+- Antidiuretic hormone (ADH) increases water
+  reabsorption.
+- Aldosterone increases sodium reabsorption and
+  promotes potassium secretion in the appropriate
+  collecting duct cells.
+
+4. MECHANISMS OF TUBULAR TRANSPORT
+
+Substances move across tubular cells through
+different transport mechanisms, including:
+
+- Active transport: requires energy directly or
+  indirectly.
+- Passive transport: occurs down an electrochemical
+  gradient without direct energy expenditure.
+- Facilitated diffusion: uses membrane transport
+  proteins without direct energy expenditure.
+- Osmosis: movement of water across a selectively
+  permeable membrane.
+
+The sodium-potassium ATPase pump is particularly
+important in driving many tubular transport processes.
+
+5. CLINICAL IMPORTANCE
+
+Abnormal tubular reabsorption or secretion can cause
+important clinical problems.
+
+Examples include:
+
+- Glycosuria due to impaired glucose reabsorption.
+- Electrolyte disturbances.
+- Bicarbonate loss and metabolic acidosis.
+- Impaired urine concentration.
+- Potassium abnormalities.
+
+6. RELATIONSHIP WITH URINE FORMATION
+
+The amount of a substance excreted in urine depends
+on filtration, reabsorption and secretion.
+
+In simplified terms:
+
+Excretion = Filtration - Reabsorption + Secretion
+
+SUMMARY
+
+Tubular reabsorption returns useful substances from
+the tubular fluid to the blood, while tubular secretion
+moves substances from the blood into the tubular fluid.
+
+These processes occur at different sites along the
+nephron and are essential for regulating body water,
+electrolytes, acid-base balance and the final composition
+of urine.
+"""
+},
+
+    }
+
+    return lessons
+    while True:
+        print("\n====== KIDNEY PHYSIOLOGY LESSONS ======")
+
+        for number, lesson in lessons.items():
+            print(number + ". " + lesson["title"])
+
+        print("4. Return to Main Menu")
+
+        choice = input("\nSelect a lesson (1-4): ")
+
+        if choice in lessons:
+            print("\n" + lessons[choice]["title"])
+            print(lessons[choice]["content"])
+
+        elif choice == "4":
+            break
+
+        else:
+            print("\nInvalid selection. Please try again.")
+
