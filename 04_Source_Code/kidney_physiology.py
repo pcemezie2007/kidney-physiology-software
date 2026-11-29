@@ -17,7 +17,8 @@ QUESTIONS = [
             "C": "Production of insulin",
             "D": "Absorption of oxygen"
         },
-        "answer": "B"
+        "answer": "B",
+        "explanation": "The kidneys filter the blood and remove waste products, excess water and other substances that the body does not need."
     },
     {
         "question": "2. Where does glomerular filtration occur?",
@@ -27,7 +28,8 @@ QUESTIONS = [
             "C": "Renal corpuscle",
             "D": "Ureter"
         },
-        "answer": "C"
+        "answer": "C",
+        "explanation": "Glomerular filtration takes place in the renal corpuscle, which consists of the glomerulus and Bowman's capsule."
     },
     {
         "question": "3. Which blood vessel carries blood into the glomerulus?",
@@ -37,7 +39,8 @@ QUESTIONS = [
             "C": "Renal vein",
             "D": "Ureter"
         },
-        "answer": "B"
+        "answer": "B",
+        "explanation": "The afferent arteriole carries blood into the glomerulus, while the efferent arteriole carries blood away."
     },
     {
         "question": "4. Which substance is normally retained in the blood during glomerular filtration?",
@@ -47,7 +50,8 @@ QUESTIONS = [
             "C": "Small ions",
             "D": "Blood cells"
         },
-        "answer": "D"
+        "answer": "D",
+        "explanation": "Blood cells are normally too large to pass through the glomerular filtration barrier, so they remain in the bloodstream."
     },
     {
         "question": "5. What is tubular reabsorption?",
@@ -57,7 +61,8 @@ QUESTIONS = [
             "C": "Production of blood cells",
             "D": "Filtration of blood in the liver"
         },
-        "answer": "B"
+        "answer": "B",
+        "explanation": "Tubular reabsorption is the movement of useful substances from the tubular fluid back into the blood."
     },
     {
         "question": "6. Which substance is normally reabsorbed by the kidneys?",
@@ -67,7 +72,8 @@ QUESTIONS = [
             "C": "Large plasma proteins",
             "D": "Bacteria"
         },
-        "answer": "A"
+        "answer": "A",
+        "explanation": "Glucose is normally filtered at the glomerulus and almost completely reabsorbed in the proximal tubule under normal conditions."
     },
     {
         "question": "7. Which hormone is produced by the kidneys to stimulate red blood cell production?",
@@ -77,7 +83,8 @@ QUESTIONS = [
             "C": "Erythropoietin",
             "D": "Adrenaline"
         },
-        "answer": "C"
+        "answer": "C",
+        "explanation": "The kidneys produce erythropoietin, a hormone that stimulates the bone marrow to produce red blood cells."
     },
     {
         "question": "8. Which electrolyte is important in regulating fluid balance?",
@@ -87,7 +94,8 @@ QUESTIONS = [
             "C": "Iodine",
             "D": "Fluoride"
         },
-        "answer": "A"
+        "answer": "A",
+        "explanation": "Sodium is the major extracellular cation and plays an important role in regulating extracellular fluid volume and fluid balance."
     },
     {
         "question": "9. What is tubular secretion?",
@@ -97,7 +105,8 @@ QUESTIONS = [
             "C": "Movement of blood into the kidney",
             "D": "Formation of red blood cells"
         },
-        "answer": "B"
+        "answer": "B",
+        "explanation": "Tubular secretion is the movement of substances from the blood into the tubular fluid for elimination in urine."
     },
     {
         "question": "10. Which vitamin is activated by the kidneys?",
@@ -107,7 +116,8 @@ QUESTIONS = [
             "C": "Vitamin E",
             "D": "Vitamin D"
         },
-        "answer": "D"
+        "answer": "D",
+        "explanation": "The kidneys convert 25-hydroxyvitamin D into its active form, calcitriol, which helps regulate calcium and phosphate balance."
     }
 ]
 
@@ -547,4 +557,55 @@ of urine.
 
         else:
             print("\nInvalid selection. Please try again.")
+
+def display_lessons():
+
+    lessons = get_lessons()
+
+    while True:
+        print("\n====== KIDNEY PHYSIOLOGY LESSONS ======")
+
+        for number, lesson in lessons.items():
+            print(number + ". " + lesson["title"])
+
+        print("4. Return to Main Menu")
+
+        choice = input("\nSelect a lesson (1-4): ")
+
+        if choice in lessons:
+            print("\n" + lessons[choice]["title"])
+            print(lessons[choice]["content"])
+
+        elif choice == "4":
+            break
+
+        else:
+            print("\nInvalid selection. Please try again.")
+
+
+def search_topics():
+
+    search_term = input("\nEnter a topic to search: ").strip().lower()
+
+    if not search_term:
+        print("\nPlease enter a search term.")
+        return
+
+    found = False
+
+    for lesson in get_lessons().values():
+
+        title = lesson["title"]
+        content = lesson["content"]
+
+        if search_term in title.lower() or search_term in content.lower():
+
+            print("\n" + title)
+            print(content)
+
+            found = True
+
+    if not found:
+        print("\nNo matching topic found. Please try another search.")
+
 
