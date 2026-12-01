@@ -804,4 +804,40 @@ def gui_take_quiz():
     )
     feedback_label.pack(padx=40, pady=5)
 
-   
+    def show_question():
+
+        question = QUESTIONS[question_index]
+
+        percentage = int((question_index / 10) * 100)
+
+        progress_label.config(
+            text=(
+                f"Question {question_index + 1} of 10"
+                f"     |     {percentage}% completed"
+            )
+        )
+
+        progress_bar.coords(
+            "progress",
+            0,
+            0,
+            650 * percentage / 100,
+            14
+        )
+
+        question_label.config(
+            text=question["question"]
+        )
+
+        selected_answer.set("")
+
+        feedback_message[0] = ""
+        feedback_label.config(text="")
+        feedback_button.config(state="disabled")
+
+        next_button.config(
+            text="Next",
+            command=next_question
+        )
+
+      
