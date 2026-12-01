@@ -738,4 +738,70 @@ def gui_take_quiz():
     )
     voice_frame.pack(pady=8)
 
-  
+    def listen_to_question():
+
+        question = QUESTIONS[question_index]
+
+        spoken_text = question["question"] + ". "
+
+        for option, answer in question["options"].items():
+
+            spoken_text += f"Option {option}. {answer}. "
+
+        speak_text(spoken_text)
+
+    def listen_to_feedback():
+
+        if feedback_message[0]:
+            speak_text(feedback_message[0])
+
+    listen_question_button = tk.Button(
+        voice_frame,
+        text="Listen to Question",
+        command=listen_to_question,
+        font=("Arial", 10, "bold"),
+        bg="#DCEAF7",
+        fg="#12304A",
+        padx=10,
+        pady=6
+    )
+    listen_question_button.pack(side="left", padx=5)
+
+    feedback_button = tk.Button(
+        voice_frame,
+        text="Listen to Feedback",
+        command=listen_to_feedback,
+        font=("Arial", 10, "bold"),
+        bg="#E2F0E7",
+        fg="#238B57",
+        padx=10,
+        pady=6,
+        state="disabled"
+    )
+    feedback_button.pack(side="left", padx=5)
+
+    stop_button = tk.Button(
+        voice_frame,
+        text="Stop Voice",
+        command=stop_voice,
+        font=("Arial", 10, "bold"),
+        bg="#F5D6D6",
+        fg="#8B0000",
+        padx=10,
+        pady=6
+    )
+    stop_button.pack(side="left", padx=5)
+
+    # Feedback display
+    feedback_label = tk.Label(
+        quiz_window,
+        text="",
+        font=("Arial", 11, "bold"),
+        bg="#F4F7FA",
+        fg="#405365",
+        wraplength=700,
+        justify="left"
+    )
+    feedback_label.pack(padx=40, pady=5)
+
+   
