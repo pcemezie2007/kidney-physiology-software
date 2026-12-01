@@ -636,3 +636,106 @@ def gui_search_topics():
     result_display.config(state="disabled")
 
 
+def gui_take_quiz():
+
+    if len(QUESTIONS) < 10:
+        messagebox.showerror(
+            "Quiz Error",
+            "The quiz requires at least 10 questions."
+        )
+        return
+
+    quiz_window = tk.Toplevel()
+    quiz_window.title("Kidney Physiology Quiz")
+    quiz_window.geometry("800x650")
+    quiz_window.configure(bg="#F4F7FA")
+
+    score = 0
+    question_index = 0
+
+    # Store the learner's answers for review
+    review_data = []
+
+    # Store the current feedback for voice narration
+    feedback_message = [""]
+
+    # Main heading
+    heading = tk.Label(
+        quiz_window,
+        text="KIDNEY PHYSIOLOGY QUIZ",
+        font=("Arial", 22, "bold"),
+        bg="#F4F7FA",
+        fg="#12304A"
+    )
+    heading.pack(pady=20)
+
+    # Progress information
+    progress_label = tk.Label(
+        quiz_window,
+        font=("Arial", 12, "bold"),
+        bg="#F4F7FA",
+        fg="#405365"
+    )
+    progress_label.pack(pady=8)
+
+    # Progress bar
+    progress_bar = tk.Canvas(
+        quiz_window,
+        width=650,
+        height=14,
+        bg="#DCE3E9",
+        highlightthickness=0
+    )
+    progress_bar.pack(pady=5)
+
+    progress_bar.create_rectangle(
+        0, 0, 0, 14,
+        fill="#238B57",
+        width=0,
+        tags="progress"
+    )
+
+    # Question display area
+    question_frame = tk.Frame(
+        quiz_window,
+        bg="#FFFFFF",
+        padx=20,
+        pady=20
+    )
+    question_frame.pack(
+        fill="x",
+        padx=40,
+        pady=20
+    )
+
+    question_label = tk.Label(
+        question_frame,
+        font=("Arial", 14, "bold"),
+        bg="#FFFFFF",
+        fg="#263746",
+        wraplength=650,
+        justify="left"
+    )
+    question_label.pack(anchor="w")
+
+    # Answer options
+    answer_frame = tk.Frame(
+        quiz_window,
+        bg="#F4F7FA"
+    )
+    answer_frame.pack(
+        pady=10,
+        padx=60,
+        anchor="w"
+    )
+
+    selected_answer = tk.StringVar(value="")
+
+    # Voice control buttons
+    voice_frame = tk.Frame(
+        quiz_window,
+        bg="#F4F7FA"
+    )
+    voice_frame.pack(pady=8)
+
+  
