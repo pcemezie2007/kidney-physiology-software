@@ -1228,4 +1228,90 @@ def gui_take_quiz():
         )
         result_button_frame.pack(pady=20)
 
-    
+        review_button = tk.Button(
+            result_button_frame,
+            text="Review Answers",
+            command=show_quiz_review,
+            font=("Arial", 12, "bold"),
+            bg="#238B57",
+            fg="white",
+            width=16,
+            pady=8,
+            cursor="hand2"
+        )
+        review_button.pack(side="left", padx=10)
+
+        close_button = tk.Button(
+            result_button_frame,
+            text="Close",
+            command=quiz_window.destroy,
+            font=("Arial", 12, "bold"),
+            bg="#174A70",
+            fg="white",
+            width=16,
+            pady=8,
+            cursor="hand2"
+        )
+        close_button.pack(side="left", padx=10)
+
+        messagebox.showinfo(
+            "Quiz Completed",
+            f"You scored {score} out of 10.\n\n"
+            "Your result has been saved.\n"
+            "You can now review your answers.",
+            parent=quiz_window
+        )
+
+    # Next button
+    next_button = tk.Button(
+        quiz_window,
+        text="Next",
+        command=next_question,
+        font=("Arial", 12, "bold"),
+        bg="#174A70",
+        fg="white",
+        activebackground="#0D3553",
+        activeforeground="white",
+        width=15,
+        pady=7,
+        cursor="hand2"
+    )
+    next_button.pack(pady=15)
+
+    show_question()
+
+def gui_view_latest_result():
+
+    result_window = tk.Toplevel()
+    result_window.title("Latest Quiz Result")
+    result_window.geometry("500x350")
+    result_window.configure(bg="#F4F7FA")
+
+    heading = tk.Label(
+        result_window,
+        text="LATEST QUIZ RESULT",
+        font=("Arial", 20, "bold"),
+        bg="#F4F7FA",
+        fg="#12304A"
+    )
+    heading.pack(pady=30)
+
+    result_file = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "latest_result.json"
+    )
+
+    try:
+
+        with open(result_file, "r") as file:
+            result = json.load(file)
+
+        score = result["score"]
+        total_questions = result["total_questions"]
+
+        result_text = (
+            f"Your latest score is:\n\n"
+            f"{score} out of {total_questions}"
+        )
+
+ 
