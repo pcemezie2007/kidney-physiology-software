@@ -1098,4 +1098,49 @@ def gui_take_quiz():
             )
             return
 
-      
+        question = QUESTIONS[question_index]
+
+        correct_answer = question["answer"]
+
+        is_correct = user_answer == correct_answer
+
+        explanation = question["explanation"]
+
+        # Save the question and learner's answer for review
+        review_data.append({
+            "question": question["question"],
+            "options": question["options"].copy(),
+            "selected_answer": user_answer,
+            "correct_answer": correct_answer,
+            "is_correct": is_correct,
+            "explanation": explanation
+        })
+
+        if is_correct:
+
+            score += 1
+
+            feedback_message[0] = (
+                "Well done! Your answer is correct."
+            )
+
+            feedback_label.config(
+                text=feedback_message[0],
+                fg="#238B57"
+            )
+
+        else:
+
+            correct_option = question["options"][correct_answer]
+
+            feedback_message[0] = (
+                "Your answer is incorrect. "
+                f"The correct answer is "
+                f"{correct_answer}. {correct_option}. "
+                f"Explanation: {explanation}"
+            )
+
+            feedback_label.config(
+                text=feedback_message[0],
+                fg="#B22222"
+            )
