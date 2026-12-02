@@ -1144,3 +1144,88 @@ def gui_take_quiz():
                 text=feedback_message[0],
                 fg="#B22222"
             )
+
+        feedback_button.config(state="normal")
+
+        # Prevent changing the answer after submission
+        for widget in answer_frame.winfo_children():
+            widget.config(state="disabled")
+
+        next_button.config(text="Continue")
+
+        next_button.config(
+            command=advance_question
+        )
+
+    def advance_question():
+
+        nonlocal question_index
+
+        question_index += 1
+
+        if question_index < 10:
+            show_question()
+
+        else:
+            finish_quiz()
+
+    def finish_quiz():
+
+        result = {
+            "score": score,
+            "total_questions": 10
+        }
+
+        result_file = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "latest_result.json"
+        )
+
+        try:
+
+            with open(result_file, "w") as file:
+                json.dump(result, file, indent=4)
+
+        except OSError as error:
+
+            messagebox.showerror(
+                "Saving Error",
+                f"Could not save your quiz result:\n{error}",
+                parent=quiz_window
+            )
+            return
+
+        progress_label.config(
+            text="Quiz completed — 100%!"
+        )
+
+        progress_bar.coords(
+            "progress",
+            0,
+            0,
+            650,
+            14
+        )
+
+        question_label.config(
+            text=(
+                "QUIZ COMPLETED!\n\n"
+                f"Your final score is {score} out of 10."
+            )
+        )
+
+        for widget in answer_frame.winfo_children():
+            widget.destroy()
+
+        voice_frame.destroy()
+        feedback_label.destroy()
+        next_button.destroy()
+
+        # Buttons shown after completing the quiz
+        result_button_frame = tk.Frame(
+            quiz_window,
+            bg="#F4F7FA"
+        )
+        result_button_frame.pack(pady=20)
+
+    
