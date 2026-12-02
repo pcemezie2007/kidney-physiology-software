@@ -861,4 +861,39 @@ def gui_take_quiz():
                 pady=7
             ).pack(anchor="w")
 
-  
+    def show_quiz_review():
+
+        review_window = tk.Toplevel()
+        review_window.title("Quiz Answer Review")
+        review_window.geometry("850x700")
+        review_window.configure(bg="#F4F7FA")
+
+        review_heading = tk.Label(
+            review_window,
+            text="QUIZ ANSWER REVIEW",
+            font=("Arial", 20, "bold"),
+            bg="#F4F7FA",
+            fg="#12304A"
+        )
+        review_heading.pack(pady=20)
+
+        # Voice controls for answer review
+        review_voice_frame = tk.Frame(
+            review_window,
+            bg="#F4F7FA"
+        )
+        review_voice_frame.pack(pady=5)
+
+        # Stop narration
+        tk.Button(
+            review_voice_frame,
+            text="Stop Voice",
+            command=stop_voice,
+            font=("Arial", 10, "bold"),
+            bg="#F5D6D6",
+            fg="#8B0000",
+            padx=10,
+            pady=6
+        ).pack()
+
+ 
