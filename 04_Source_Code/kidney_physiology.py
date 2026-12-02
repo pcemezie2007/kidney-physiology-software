@@ -936,4 +936,62 @@ def gui_take_quiz():
 
             speak_text(spoken_text)
 
-     
+        # Create a listening button for each question
+        review_button_frame = tk.Frame(
+            review_window,
+            bg="#F4F7FA"
+        )
+        review_button_frame.pack(pady=8)
+
+        for index, item in enumerate(review_data):
+
+            tk.Button(
+                review_button_frame,
+                text=f"Listen {index + 1}",
+                command=lambda selected_item=item:
+                    listen_to_review(selected_item),
+                font=("Arial", 9, "bold"),
+                bg="#DCEAF7",
+                fg="#12304A",
+                padx=8,
+                pady=5
+            ).grid(
+                row=index // 5,
+                column=index % 5,
+                padx=4,
+                pady=4
+            )
+
+        review_frame = tk.Frame(
+            review_window,
+            bg="#FFFFFF"
+        )
+        review_frame.pack(
+            fill="both",
+            expand=True,
+            padx=25,
+            pady=15
+        )
+
+        scrollbar = tk.Scrollbar(review_frame)
+        scrollbar.pack(side="right", fill="y")
+
+        review_display = tk.Text(
+            review_frame,
+            wrap="word",
+            font=("Arial", 12),
+            bg="#FFFFFF",
+            fg="#263746",
+            padx=20,
+            pady=15,
+            spacing1=5,
+            spacing3=8,
+            yscrollcommand=scrollbar.set
+        )
+        review_display.pack(
+            side="left",
+            fill="both",
+            expand=True
+        )
+
+    
