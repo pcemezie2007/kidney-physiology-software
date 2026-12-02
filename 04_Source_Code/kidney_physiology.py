@@ -1054,4 +1054,48 @@ def gui_take_quiz():
                 f'{item["options"][item["correct_answer"]]}\n'
             )
 
-        
+            if item["is_correct"]:
+
+                review_display.insert(
+                    "end",
+                    "Result: Correct\n",
+                    "correct"
+                )
+
+            else:
+
+                review_display.insert(
+                    "end",
+                    "Result: Incorrect\n",
+                    "incorrect"
+                )
+
+                review_display.insert(
+                    "end",
+                    "\nExplanation: "
+                    + item["explanation"] + "\n",
+                    "explanation"
+                )
+
+            review_display.insert(
+                "end",
+                "\n" + "=" * 65 + "\n\n"
+            )
+
+        review_display.config(state="disabled")
+
+    def next_question():
+
+        nonlocal score
+
+        user_answer = selected_answer.get()
+
+        if not user_answer:
+            messagebox.showwarning(
+                "No Answer Selected",
+                "Please select an answer before continuing.",
+                parent=quiz_window
+            )
+            return
+
+      
