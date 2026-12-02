@@ -994,4 +994,72 @@ def gui_take_quiz():
             expand=True
         )
 
-    
+        scrollbar.config(command=review_display.yview)
+
+        review_display.tag_configure(
+            "question_heading",
+            font=("Arial", 13, "bold"),
+            foreground="#123F70"
+        )
+
+        review_display.tag_configure(
+            "correct",
+            foreground="#238B57",
+            font=("Arial", 12, "bold")
+        )
+
+        review_display.tag_configure(
+            "incorrect",
+            foreground="#B22222",
+            font=("Arial", 12, "bold")
+        )
+
+        review_display.tag_configure(
+            "explanation",
+            foreground="#405365",
+            font=("Arial", 11),
+            lmargin1=15,
+            lmargin2=15
+        )
+
+        for index, item in enumerate(review_data):
+
+            review_display.insert(
+                "end",
+                f"QUESTION {index + 1}\n",
+                "question_heading"
+            )
+
+            review_display.insert(
+                "end",
+                item["question"] + "\n\n"
+            )
+
+            review_display.insert(
+                "end",
+                "Your answer: "
+            )
+
+            review_display.insert(
+                "end",
+                f'{item["selected_answer"]}. '
+                f'{item["options"][item["selected_answer"]]}\n',
+                "correct" if item["is_correct"] else "incorrect"
+            )
+
+            review_display.insert(
+                "end",
+                "Correct answer: "
+                f'{item["correct_answer"]}. '
+                f'{item["options"][item["correct_answer"]]}\n'
+            )
+
+            if item["is_correct"]:
+
+                review_display.insert(
+                    "end",
+                    "Result: Correct\n",
+                    "correct"
+                )
+
+  
