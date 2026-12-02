@@ -896,4 +896,44 @@ def gui_take_quiz():
             pady=6
         ).pack()
 
- 
+        # Function to read an individual reviewed question
+        def listen_to_review(item):
+
+            spoken_text = (
+                item["question"] + ". "
+            )
+
+            for option, answer in item["options"].items():
+
+                spoken_text += (
+                    f"Option {option}. {answer}. "
+                )
+
+            spoken_text += (
+                f"Your answer was "
+                f"{item['selected_answer']}. "
+                f'{item["options"][item["selected_answer"]]}. '
+            )
+
+            spoken_text += (
+                f"The correct answer is "
+                f"{item['correct_answer']}. "
+                f'{item["options"][item["correct_answer"]]}. '
+            )
+
+            if item["is_correct"]:
+
+                spoken_text += "Your answer was correct. "
+
+            else:
+
+                spoken_text += "Your answer was incorrect. "
+
+            spoken_text += (
+                "Explanation: "
+                + item["explanation"]
+            )
+
+            speak_text(spoken_text)
+
+     
