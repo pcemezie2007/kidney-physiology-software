@@ -840,4 +840,25 @@ def gui_take_quiz():
             command=next_question
         )
 
-      
+        for widget in answer_frame.winfo_children():
+            widget.destroy()
+
+        for option, answer in question["options"].items():
+
+            tk.Radiobutton(
+                answer_frame,
+                text=f"{option}. {answer}",
+                variable=selected_answer,
+                value=option,
+                font=("Arial", 12),
+                bg="#F4F7FA",
+                fg="#263746",
+                activebackground="#F4F7FA",
+                wraplength=650,
+                justify="left",
+                anchor="w",
+                padx=10,
+                pady=7
+            ).pack(anchor="w")
+
+  
