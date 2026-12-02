@@ -1054,12 +1054,4 @@ def gui_take_quiz():
                 f'{item["options"][item["correct_answer"]]}\n'
             )
 
-            if item["is_correct"]:
-
-                review_display.insert(
-                    "end",
-                    "Result: Correct\n",
-                    "correct"
-                )
-
-  
+        
