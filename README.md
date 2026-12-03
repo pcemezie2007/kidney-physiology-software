@@ -1,10 +1,8 @@
-**Kidney Physiology Learning System**
+Kidney Physiology Learning System
 
 
 
-
-
-**1. Project Overview**
+1\. Project Overview
 
 
 
@@ -12,45 +10,75 @@ The Kidney Physiology Learning System is an educational software application dev
 
 
 
-The system provides two interfaces:
+The application provides two interfaces:
 
 
 
-Command-Line Interface (CLI): Allows users to access learning materials and assessment features through a text-based menu.
+Command-Line Interface (CLI): Allows users to access lessons, search learning content and complete quizzes through a text-based menu.
 
 
 
-Graphical User Interface (GUI): Provides a user-friendly graphical environment with lesson illustrations and interactive learning features.
+Graphical User Interface (GUI): Provides a graphical learning environment with illustrated lessons, interactive features and optional text-to-speech narration.
 
 
 
-The application covers three main topics:
+The system covers three main areas of kidney physiology:
 
 
 
-**Functions of the Kidneys**
+Functions of the Kidneys
 
 
 
-**Glomerular Filtration**
+Glomerular Filtration
 
 
 
-**Tubular Reabsorption and Secretion**
+Tubular Reabsorption and Secretion
 
 
 
-It also provides a topic-search facility, a ten-question multiple-choice quiz and a feature for viewing the latest saved quiz result.
+It also includes a topic-search facility, a ten-question multiple-choice quiz and a facility for viewing the latest saved quiz result.
 
 
 
-
-
-**2. System Requirements**
+2\. Main Features
 
 
 
-To run the application, the following are required:
+Three structured kidney physiology learning modules.
+
+
+
+Command-line and graphical user interfaces.
+
+
+
+Topic-search functionality.
+
+
+
+Ten-question multiple-choice quiz.
+
+
+
+Storage and retrieval of the latest quiz result.
+
+
+
+Illustrated GUI lessons using relevant educational images.
+
+
+
+Optional text-to-speech narration in the GUI.
+
+
+
+3\. System Requirements
+
+
+
+Hardware and Software
 
 
 
@@ -62,7 +90,15 @@ Python: Python 3.13 or a compatible version.
 
 
 
-Required Python libraries:
+Internet connection: Required for downloading Python and the third-party libraries during installation; not normally required to run the application.
+
+
+
+Python Libraries
+
+
+
+The GUI requires:
 
 
 
@@ -74,13 +110,165 @@ pyttsx3
 
 
 
-The application also uses Python standard libraries, including Tkinter and JSON.
+The application also uses Python standard libraries, including:
 
 
 
+tkinter
 
 
-**3. Installation**
+
+json
+
+
+
+os
+
+
+
+threading
+
+
+
+The CLI uses Python standard libraries and the shared core.py module.
+
+
+
+4\. Project Folder Structure
+
+
+
+The project is organised into the following directories:
+
+
+
+Kidney\_Physiology\_Learning\_Platform/
+
+│
+
+├── 01\_Requirements/
+
+├── 02\_System\_Design/
+
+├── 03\_Database\_Design/
+
+│
+
+├── 04\_Source\_Code/
+
+│   ├── cli.py
+
+│   ├── main.py
+
+│   ├── kidney\_physiology.py
+
+│   ├── core.py
+
+│   ├── latest\_result.json
+
+│   ├── latest\_result\_old.json.json
+
+│   │
+
+│   └── images/
+
+│       ├── lesson1\_kidney\_functions.png
+
+│       ├── lesson1\_kidney\_functions\_2.png
+
+│       ├── lesson1\_kidney\_functions\_3.png
+
+│       ├── lesson2\_glomerular\_filtration.png
+
+│       ├── lesson2\_glomerular\_filtration\_2.png
+
+│       ├── lesson2\_glomerular\_filtration\_3.png
+
+│       ├── lesson3\_tubular\_reabsorption\_secretion.png
+
+│       ├── lesson3\_tubular\_reabsorption\_secretion\_2.png
+
+│       └── lesson3\_tubular\_reabsorption\_secretion\_3.png
+
+│
+
+├── 05\_Testing/
+
+│
+
+├── .gitignore
+
+├── README.md
+
+└── Demo\_video.mp4
+
+
+
+Description of Important Files
+
+
+
+File or folder
+
+
+
+Description
+
+
+
+cli.py
+
+
+
+Contains the command-line application.
+
+
+
+main.py
+
+
+
+Launches the graphical application.
+
+
+
+core.py
+
+
+
+Contains shared learning content and quiz data.
+
+
+
+images/
+
+
+
+Stores illustrations used in the GUI lessons.
+
+
+
+latest\_result.json
+
+
+
+Stores the latest quiz result.
+
+
+
+05\_Testing/
+
+
+
+Contains testing documentation.
+
+
+
+The images folder must remain in the same directory as the application source files to allow the GUI to locate its illustrations.
+
+
+
+5\. Installation Instructions
 
 
 
@@ -88,7 +276,7 @@ Step 1: Install Python
 
 
 
-Download and install Python from the official website:
+Download Python from the official website:
 
 
 
@@ -96,15 +284,31 @@ https://www.python.org/downloads/
 
 
 
-During installation on Windows, ensure that the option to add Python to PATH is selected.
+During installation on Windows, select the option to add Python to PATH.
 
 
 
-Step 2: Install the Required Libraries
+Step 2: Download the Project
 
 
 
-Open PowerShell or Windows Terminal and enter:
+Clone the GitHub repository using:
+
+
+
+git clone https://github.com/pcemezie2007/kidney-physiology-software.git
+
+
+
+Alternatively, download the repository as a ZIP file from GitHub and extract it to your preferred location.
+
+
+
+Step 3: Install Required Libraries
+
+
+
+Open PowerShell or Windows Terminal in the project directory and enter:
 
 
 
@@ -112,109 +316,35 @@ python -m pip install Pillow pyttsx3
 
 
 
-Press Enter and wait for the installation to complete.
+Wait for the installation to complete.
 
 
 
+6\. Running the Applications
 
 
-**4. Project Folder Structure**
 
+Both applications are launched from the 04\_Source\_Code directory.
 
 
-The project files are organised as follows:
 
+6.1 Command-Line Interface (CLI)
 
 
-Kidney\_Physiology\_Learning\_System/
 
-│
+Open the project folder.
 
-└── 04\_Source\_Code/
 
-&#x20;   │
 
-&#x20;   ├── cli.py
+Navigate to 04\_Source\_Code.
 
-&#x20;   ├── main.py
 
-&#x20;   ├── core.py
 
-&#x20;   ├── images/
+Open PowerShell or Windows Terminal in that folder.
 
-&#x20;   │
 
-&#x20;   └── latest\_result.json
 
-
-
-Description of files and folders:
-
-
-
-cli.py: Contains the command-line application.
-
-
-
-main.py: Launches the graphical application.
-
-
-
-core.py: Contains shared learning content and quiz data.
-
-
-
-images/: Stores the illustrations used in the GUI lessons.
-
-
-
-latest\_result.json: Stores the latest quiz result.
-
-
-
-The images folder should remain in the same directory as the application source files to ensure that the GUI can locate and display the lesson illustrations.
-
-
-
-The latest\_result.json file is created or updated when a quiz result is saved.
-
-
-
-
-
-**5. Running the Application**
-
-
-
-Both application interfaces can be launched from the 04\_Source\_Code directory.
-
-
-
-5.1 Running the Command-Line Application (CLI)
-
-
-
-Open File Explorer.
-
-
-
-Navigate to the project folder.
-
-
-
-Open the 04\_Source\_Code folder.
-
-
-
-Right-click an empty space inside the folder.
-
-
-
-Select Open in Terminal or Open PowerShell window here.
-
-
-
-Enter the following command:
+Enter:
 
 
 
@@ -222,23 +352,31 @@ python cli.py
 
 
 
-Press Enter to launch the CLI application.
+Press Enter to launch the application.
 
 
 
-The main menu will appear in the terminal window.
+The main menu will appear in the terminal window. Follow the displayed menu options to access lessons, search topics and complete the quiz.
 
 
 
-5.2 Running the Graphical Application (GUI)
+6.2 Graphical User Interface (GUI)
 
 
 
-Follow the same steps used to open the project directory and launch PowerShell or Terminal.
+Open the project folder.
 
 
 
-Enter the following command:
+Navigate to 04\_Source\_Code.
+
+
+
+Open PowerShell or Windows Terminal in that folder.
+
+
+
+Enter:
 
 
 
@@ -246,59 +384,83 @@ python main.py
 
 
 
-Press Enter to open the graphical application in a separate window.
+Press Enter to launch the graphical application.
 
 
 
-
-
-**6. Main Application Features**
-
-
-
-The Kidney Physiology Learning System provides the following features:
+The GUI provides access to the learning modules, illustrations, topic search, quiz and optional audio narration.
 
 
 
-Learning Modules: Three lessons covering fundamental kidney physiology.
+7\. Using the Application
 
 
 
-Topic Search: Enables users to search for relevant learning content.
+Learning Modules
 
 
 
-Multiple-Choice Quiz: A ten-question assessment to test users' understanding.
+Select a lesson to explore the corresponding kidney physiology topic.
 
 
 
-Quiz Result Storage: Saves the latest quiz result for subsequent viewing.
+Topic Search
 
 
 
-Graphical Illustrations: Displays relevant images alongside lesson content in the GUI.
+Use the search feature to find relevant learning content within the application.
 
 
 
-Text-to-Speech: Provides optional audio narration where supported.
+Multiple-Choice Quiz
 
 
 
-
-
-**7. Important Notes**
-
-
-
-Ensure that Python and the required third-party libraries are installed before running the application.
+Complete the ten-question quiz to assess understanding of the learning materials.
 
 
 
-Run the commands from the 04\_Source\_Code directory.
+Quiz Results
 
 
 
-Do not move or rename the images folder, as this may prevent the GUI from displaying its illustrations.
+The application saves the latest quiz result in latest\_result.json, allowing the user to view the most recently saved result.
+
+
+
+Text-to-Speech
+
+
+
+The GUI includes optional audio narration using the pyttsx3 library.
+
+
+
+8\. Important Notes and Troubleshooting
+
+
+
+Ensure Python is installed and accessible from PowerShell.
+
+
+
+Install Pillow and pyttsx3 before launching the GUI.
+
+
+
+Run the application commands from the 04\_Source\_Code directory.
+
+
+
+Keep the images folder in its original location.
+
+
+
+If the GUI cannot display images, check that the image files are present in the images folder.
+
+
+
+If audio narration does not work, check the pyttsx3 installation and Windows speech support.
 
 
 
@@ -306,13 +468,7 @@ The latest quiz result is stored in latest\_result.json and is updated when a ne
 
 
 
-
-
-**8. Author and Project Information**
-
-
-
-**Author: Dr. Paulinus Chukwuemeka Emezie**
+9\. Author and Project Information
 
 
 
@@ -329,4 +485,12 @@ Application Interfaces: Command-Line Interface (CLI) and Graphical User Interfac
 
 
 Purpose: Educational software for teaching and learning kidney physiology.
+
+
+
+10\. Generative AI Acknowledgement
+
+
+
+Generative AI (ChatGPT, OpenAI, https://chatgpt.com/) was used to assist with the organisation, editing and improvement of this README file, including the presentation of installation instructions, project structure and user guidance. The project implementation and technical report are Assessment 1 work and are subject to the separate Assessment 1 rules on permitted GenAI use.
 
