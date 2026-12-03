@@ -198,6 +198,8 @@ Kidney\_Physiology\_Learning\_Platform/
 
 ├── .gitignore
 
+├── requirements.txt
+
 ├── README.md
 
 └── Demo\_video.mp4
@@ -312,7 +314,7 @@ Open PowerShell or Windows Terminal in the project directory and enter:
 
 
 
-python -m pip install Pillow pyttsx3
+python -m pip install -r requirements.txt
 
 
 
