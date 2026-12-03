@@ -1314,4 +1314,33 @@ def gui_view_latest_result():
             f"{score} out of {total_questions}"
         )
 
- 
+    except FileNotFoundError:
+
+        result_text = "No quiz result has been saved yet."
+
+    except (json.JSONDecodeError, KeyError, TypeError):
+
+        result_text = "The saved quiz result is invalid or corrupted."
+
+    result_label = tk.Label(
+        result_window,
+        text=result_text,
+        font=("Arial", 17, "bold"),
+        bg="#F4F7FA",
+        fg="#263746",
+        justify="center"
+    )
+    result_label.pack(pady=30)
+
+    close_button = tk.Button(
+        result_window,
+        text="Close",
+        command=result_window.destroy,
+        font=("Arial", 12, "bold"),
+        bg="#174A70",
+        fg="white",
+        width=15,
+        cursor="hand2"
+    )
+    close_button.pack(pady=15)
+
