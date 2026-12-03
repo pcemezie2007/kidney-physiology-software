@@ -1344,3 +1344,143 @@ def gui_view_latest_result():
     )
     close_button.pack(pady=15)
 
+def run_gui():
+
+    window = tk.Tk()
+
+    window.title("Kidney Physiology Learning System")
+    window.geometry("900x700")
+    window.configure(bg="#F4F7FA")
+
+    # Main heading
+    heading = tk.Label(
+        window,
+        text="KIDNEY PHYSIOLOGY LEARNING SYSTEM",
+        font=("Arial", 24, "bold"),
+        bg="#F4F7FA",
+        fg="#12304A"
+    )
+    heading.pack(pady=(45, 20))
+
+    # Welcome message
+    welcome = tk.Label(
+        window,
+        text="Welcome! Select an activity to begin.",
+        font=("Arial", 17, "bold"),
+        bg="#F4F7FA",
+        fg="#263746"
+    )
+    welcome.pack(pady=15)
+
+    # Short description
+    description = tk.Label(
+        window,
+        text="Explore kidney physiology, search topics and test your knowledge.",
+        font=("Arial", 13),
+        bg="#F4F7FA",
+        fg="#405365"
+    )
+    description.pack(pady=5)
+
+    # Button container
+    button_frame = tk.Frame(
+        window,
+        bg="#F4F7FA"
+    )
+    button_frame.pack(pady=30)
+
+    # Button styling
+    button_style = {
+        "font": ("Arial", 15, "bold"),
+        "width": 32,
+        "bg": "#174A70",
+        "fg": "#FFFFFF",
+        "activebackground": "#0D3553",
+        "activeforeground": "#FFFFFF",
+        "relief": "raised",
+        "bd": 2,
+        "pady": 12,
+        "cursor": "hand2"
+    }
+
+    # Read Lessons
+    tk.Button(
+        button_frame,
+        text="1. Read Lessons",
+        command=gui_read_lessons,
+        **button_style
+    ).pack(pady=9)
+
+    # Search Topics
+    tk.Button(
+        button_frame,
+        text="2. Search Topics",
+        command=gui_search_topics,
+        **button_style
+    ).pack(pady=9)
+
+    # Take Quiz
+    tk.Button(
+        button_frame,
+        text="3. Take Quiz",
+        command=gui_take_quiz,
+        **button_style
+    ).pack(pady=9)
+
+    # View Latest Quiz Result
+    tk.Button(
+        button_frame,
+        text="4. View Latest Quiz Result",
+        command=gui_view_latest_result,
+        **button_style
+    ).pack(pady=9)
+
+    # Exit
+    tk.Button(
+        button_frame,
+        text="5. Exit",
+        command=window.destroy,
+        **button_style
+    ).pack(pady=9)
+
+    # Footer
+    footer = tk.Label(
+        window,
+        text="Kidney Physiology Learning System",
+        font=("Arial", 10),
+        bg="#F4F7FA",
+        fg="#526575"
+    )
+    footer.pack(side="bottom", pady=15)
+
+    window.mainloop()
+
+def run_text_app():
+
+    while True:
+        display_menu()
+
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == "1":
+            display_lessons()
+
+        elif choice == "2":
+            search_topics()
+
+        elif choice == "3":
+            take_quiz()
+
+        elif choice == "4":
+            view_latest_result()
+
+        elif choice == "5":
+            print("\nThank you for using the application.")
+            print("Goodbye!")
+            break
+
+        else:
+            print("\nInvalid choice. Please enter a number between 1 and 5.")
+
+if __name__ == "__main__":
+    run_gui()
