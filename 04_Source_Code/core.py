@@ -1,4 +1,3 @@
-
 # Generative AI acknowledgement:
 # I acknowledge the use of ChatGPT-6 in reviewing my draft and work.
 

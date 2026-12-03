@@ -1,3 +1,6 @@
+# Generative AI acknowledgement:
+# I acknowledge the use of ChatGPT-6 in reviewing of my draft and work
+
 import json
 import os
 
